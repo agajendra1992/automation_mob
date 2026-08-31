@@ -14,6 +14,14 @@ test('Enter The Form Details and Submit', async({page})=>{
   await page.locator(home_page.fullName).fill('Gajendra');
   await page.locator(home_page.email).fill('gajendra.akash@gmail.com');
   await page.locator(home_page.phome).fill('989898977');
+  await page.locator(home_page.addres).fill('Test');
+  await page.locator(home_page.radio_male).check();
+  const isCheckedRadioButton = await page.locator(home_page.radio_male).isChecked();
+  await expect(isCheckedRadioButton).toBeTruthy();
+  //await page.locator(home_page.radio_male).uncheck();
+  const isUnCheckedRadioButton = await page.locator(home_page.radio_female).isChecked();
+  await expect(isUnCheckedRadioButton).toBeFalsy();
+
   await page.waitForTimeout(4000);
 
 
